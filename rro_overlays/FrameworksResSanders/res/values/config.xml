@@ -41,6 +41,14 @@
     <!-- Default notification light color (monochrome white LED) -->
     <color name="config_defaultNotificationColor">#FFFFFFFF</color>
 
+    <!-- Battery light colors. The charging LED is monochrome and the lights HAL
+         converts the color to brightness 0-3, which the PMIC takes as a mode:
+         0 is off, 1 blinks fast, 2 blinks slow and 3 is solid. Gray maps to 1
+         (low battery) and light gray to 2 (charging). -->
+    <integer name="config_notificationsBatteryLowARGB">0xFF808080</integer>
+    <integer name="config_notificationsBatteryMediumARGB">0xFFC0C0C0</integer>
+    <integer name="config_notificationsBatteryFullARGB">0xFFC0C0C0</integer>
+
     <!-- Flag indicating whether the we should enable the automatic brightness in Settings.
          Software implementation will be used if config_hardware_auto_brightness_available is not set -->
     <bool name="config_automatic_brightness_available">true</bool>
