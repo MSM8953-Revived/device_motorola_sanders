@@ -13,7 +13,9 @@ from extract_utils.tools import (
 from extract_utils.utils import run_cmd
 
 from extract_utils.fixups_lib import (
+    lib_fixup_remove,
     lib_fixups,
+    lib_fixups_user_type,
 )
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -24,6 +26,11 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
+
+sanders_lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
+    'libgralloc1shim': lib_fixup_remove,
+}
 
 PPEISCORE_SYMBOL_RENAMES = (
     ("glGetProgramBinary", "glGetProgramBinaryOES"),
@@ -84,6 +91,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         .binary_regex_replace(b'/system/etc/camera/', b'/vendor/etc/camera/'),
 
+    'vendor/lib/libgralloc1.so': blob_fixup()
+        .replace_needed('libgrallocutils.so', 'libgralloc1shim.so'),
+
     'vendor/lib/libmot_gpu_mapper.so': blob_fixup()
         .replace_needed('libgui.so', 'libgui_shim_vendor.so')
         .add_needed('libgui_vendor.so')
@@ -134,7 +144,7 @@ module = ExtractUtilsModule(
     'sanders',
     'motorola',
     blob_fixups=blob_fixups,
-    lib_fixups=lib_fixups,
+    lib_fixups=sanders_lib_fixups,
     namespace_imports=namespace_imports,
 )
 

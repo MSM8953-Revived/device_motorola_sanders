@@ -14,7 +14,7 @@ vendor/lib/lib_motsensorlistener.so
 vendor/lib/libchromaflash.so
 vendor/lib/libflash_aw3641.so
 vendor/lib/libflash_pmic.so
-vendor/lib/libgralloc1.so
+vendor/lib/libgralloc1.so;DISABLE_CHECKELF
 vendor/lib/libjpegdhw.so
 vendor/lib/libjpegdmahw.so
 vendor/lib/libjpegehw.so
