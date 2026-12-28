@@ -16,8 +16,8 @@ TARGET_SCREEN_DENSITY := 420
 BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_SEPARATED_DT := true
-TARGET_KERNEL_CONFIG := sanders_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := sanders_recovery_defconfig
+TARGET_KERNEL_CONFIG := vendor/sanders_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := vendor/sanders_recovery_defconfig
 
 # HIDL
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml
